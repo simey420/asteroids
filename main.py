@@ -36,14 +36,14 @@ def main():
                 return
             
         updatable.update(dt)
-        for x in asteroids:
-            if x.collision(player):
+        for asteroid in asteroids:
+            if asteroid.collision(player):
                 print("Game Over!")
                 exit()
-            for y in shots:
-                if x.collision(y):
+            for x in shots:
+                if asteroid.collision(x):
+                    asteroid.split()
                     x.kill()
-                    y.kill()
 
         #black fill
         screen.fill("black")
